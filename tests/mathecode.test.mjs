@@ -155,6 +155,9 @@ test('teacher dashboard uses only the selected grade and applies its stated supp
   assert.match(report, /Perlu didampingi/);
   assert.doesNotMatch(report, /Bima/);
   assert.match(report, /Urutan instruksi/);
+  assert.match(report, /report-kpis/);
+  assert.match(report, /Per siswa/);
+  assert.match(report, /Pra-tes dan pasca-tes/);
 });
 
 test('blocked teacher entry offers the working demo route', () => {
