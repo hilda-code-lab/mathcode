@@ -9,7 +9,7 @@ assert.ok(source, 'inline application script should exist');
 
 function boot(search = '') {
   const elements = new Map();
-  const element = (id = '') => ({ id, hidden:false, value:'', textContent:'', innerHTML:'', dataset:{}, style:{}, classList:{add(){},remove(){},toggle(){}}, addEventListener(){}, select(){}, click(){}, focus(){} });
+  const element = (id = '') => ({ id, hidden:false, value:'', textContent:'', innerHTML:'', dataset:{}, style:{}, classList:{add(){},remove(){},toggle(){}}, addEventListener(){}, select(){}, click(){}, focus(){}, querySelector(){return null}, insertAdjacentHTML(){} });
   const get = id => { if (!elements.has(id)) elements.set(id, element(id)); return elements.get(id); };
   const document = {
     body:{dataset:{}}, querySelector:get, getElementById:get,
@@ -27,7 +27,7 @@ function boot(search = '') {
     scrollTo(){}, navigator:{clipboard:{writeText(){}}}, console
   };
   vm.createContext(context);
-  vm.runInContext(`${source}\nglobalThis.__api={missions:M,questions:{pre4:QPRE4,pre5:QPRE5,post4:QPOST4,post5:QPOST5},machine(grade,id){S.grade=grade;cur=M.find(m=>m.id===id);makeMachine();return JSON.parse(JSON.stringify(cur.challenge))},mark(ids){for(const id of ids)S.stars[id]=1},can(id){return missionOpen(M.find(m=>m.id===id))},message(){return msg},guardMaze(){S.grade=4;cur=M.find(m=>m.id==='1-a');prediction='';runM();return msg},levelNames:LV}`, context);
+  vm.runInContext(`${source}\nglobalThis.__api={missions:M,questions:{pre4:QPRE4,pre5:QPRE5,post4:QPOST4,post5:QPOST5},machine(grade,id){S.grade=grade;cur=M.find(m=>m.id===id);makeMachine();return JSON.parse(JSON.stringify(cur.challenge))},mark(ids){for(const id of ids)S.stars[id]=1},rate(l,n){for(const m of M.filter(x=>x.l===l))S.stars[m.id]=n;return levelRating(l)},missionScore(h,b,p){hintStep=h;BA=b;predictionCorrect=p;return missionStars(3)},teacherReport(logs,grade){S.log=logs;S.grade=grade;guru();return document.querySelector('#s-guru').innerHTML},can(id){return missionOpen(M.find(m=>m.id===id))},message(){return msg},guardMaze(){S.grade=4;cur=M.find(m=>m.id==='1-a');prediction='';runM();return msg},levelNames:LV}`, context);
   return { api:context.__api, context };
 }
 
@@ -103,4 +103,56 @@ test('Level 1 progresses from one command to two commands before turns', () => {
   assert.equal(levelOne[1].id, '1-a');
   assert.equal(levelOne[1].max, 2);
   assert.equal(levelOne[2].id, '1-b');
+});
+
+test('every level has several missions and level rewards require all mission stars', () => {
+  const {api} = boot();
+  for (const level of [1,2,3,4]) {
+    assert.ok(api.missions.filter(m => m.l === level).length >= 4, `level ${level} has several challenges`);
+    assert.equal(api.rate(level, 1), 1);
+    assert.equal(api.rate(level, 2), 2);
+    assert.equal(api.rate(level, 3), 3);
+  }
+});
+
+test('three mission stars require a correct prediction with no hint or failed attempt', () => {
+  const {api} = boot();
+  assert.equal(api.missionScore(0,0,true), 3);
+  assert.equal(api.missionScore(1,0,true), 2);
+  assert.equal(api.missionScore(0,1,true), 2);
+  assert.equal(api.missionScore(0,0,false), 2);
+  assert.equal(api.missionScore(0,0,null), 2);
+});
+
+test('hint preview explains that using a hint limits a mission to two stars', () => {
+  assert.match(source, /Petunjuk sebelum mulai/);
+  assert.match(source, /nilai misi maksimal 2 bintang/);
+  assert.match(source, /placeHintBeforeChallenge\(gameM\)/);
+  assert.match(source, /Tiga bintang level hanya diberikan jika setiap tantangan/);
+  assert.ok(source.includes('data-hint-panel="true"'));
+});
+
+test('every regular mission has three authored hint stages', () => {
+  const {api} = boot();
+  const missing = api.missions.filter(m => m.l > 0 && (!Array.isArray(m.h) || m.h.length !== 3));
+  assert.equal(missing.length, 0, `missions missing three hints: ${missing.map(m => m.id).join(', ')}`);
+});
+
+test('teacher report isolates the selected grade and reports per student, mission, and concept', () => {
+  assert.match(source, /filter\(x=>Number\(x\.grade\)===S\.grade\)/);
+  assert.match(source, /Laporan per siswa/);
+  assert.match(source, /Rincian per misi/);
+  assert.match(source, /Hasil per konsep dan CP/);
+  assert.match(source, /sedikitnya 3 percobaan dan keberhasilan di bawah 50%/);
+});
+
+test('teacher dashboard uses only the selected grade and applies its stated support rule', () => {
+  const {api} = boot();
+  const logs = [1,2,3].map(i => ({grade:4,student:'Ayu',mission:'1-a',concept:'Urutan instruksi',success:false,hints:1,predictionCorrect:false}));
+  logs.push({grade:5,student:'Bima',mission:'3-1',concept:'Bilangan hilang',success:true,hints:0,predictionCorrect:true});
+  const report = api.teacherReport(logs,4);
+  assert.match(report, /Ayu/);
+  assert.match(report, /Perlu didampingi/);
+  assert.doesNotMatch(report, /Bima/);
+  assert.match(report, /Urutan instruksi/);
 });
