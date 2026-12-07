@@ -27,7 +27,7 @@ function boot(search = '') {
     scrollTo(){}, navigator:{clipboard:{writeText(){}}}, console
   };
   vm.createContext(context);
-  vm.runInContext(`${source}\nglobalThis.__api={missions:M,questions:{pre4:QPRE4,pre5:QPRE5,post4:QPOST4,post5:QPOST5},machine(grade,id){S.grade=grade;cur=M.find(m=>m.id===id);makeMachine();return JSON.parse(JSON.stringify(cur.challenge))},mark(ids){for(const id of ids)S.stars[id]=1},rate(l,n){for(const m of M.filter(x=>x.l===l))S.stars[m.id]=n;return levelRating(l)},missionScore(h,b,p){hintStep=h;BA=b;predictionCorrect=p;return missionStars(3)},teacherReport(logs,grade){S.log=logs;S.grade=grade;guru();return document.querySelector('#s-guru').innerHTML},studioGuide(){S.prem.creator=true;ST={n:'Karya',c:0,w:0,a:[],guide:0};studio();const steps=[ST.guide];studioPickCharacter(1);steps.push(ST.guide);studioPickWorld(2);steps.push(ST.guide);studioAddMove(0);steps.push(ST.guide);playS();steps.push(ST.guide);saveP();steps.push(ST.guide);return JSON.stringify({steps,html:document.querySelector('#g').innerHTML,saved:S.proj[S.proj.length-1].n})},can(id){return missionOpen(M.find(m=>m.id===id))},message(){return msg},guardMaze(){S.grade=4;cur=M.find(m=>m.id==='1-a');prediction='';runM();return msg},levelNames:LV}`, context);
+  vm.runInContext(`${source}\nglobalThis.__api={missions:M,questions:{pre4:QPRE4,pre5:QPRE5,post4:QPOST4,post5:QPOST5},machine(grade,id){S.grade=grade;cur=M.find(m=>m.id===id);makeMachine();return JSON.parse(JSON.stringify(cur.challenge))},mark(ids){for(const id of ids)S.stars[id]=1},rate(l,n){for(const m of M.filter(x=>x.l===l))S.stars[m.id]=n;return levelRating(l)},missionScore(h,b,p){hintStep=h;BA=b;predictionCorrect=p;return missionStars(3)},teacherReport(logs,grade){S.log=logs;S.grade=grade;guru();return document.querySelector('#s-guru').innerHTML},teacherEntry(){pinM();return document.querySelector('#g').innerHTML},studioGuide(){S.prem.creator=true;ST={n:'Karya',c:0,w:0,a:[],guide:0};studio();const steps=[ST.guide];studioPickCharacter(1);steps.push(ST.guide);studioPickWorld(2);steps.push(ST.guide);studioAddMove(0);steps.push(ST.guide);playS();steps.push(ST.guide);saveP();steps.push(ST.guide);return JSON.stringify({steps,html:document.querySelector('#g').innerHTML,saved:S.proj[S.proj.length-1].n})},can(id){return missionOpen(M.find(m=>m.id===id))},message(){return msg},guardMaze(){S.grade=4;cur=M.find(m=>m.id==='1-a');prediction='';runM();return msg},levelNames:LV}`, context);
   return { api:context.__api, context };
 }
 
@@ -155,6 +155,14 @@ test('teacher dashboard uses only the selected grade and applies its stated supp
   assert.match(report, /Perlu didampingi/);
   assert.doesNotMatch(report, /Bima/);
   assert.match(report, /Urutan instruksi/);
+});
+
+test('blocked teacher entry offers the working demo route', () => {
+  const {api} = boot();
+  const dialog = api.teacherEntry();
+  assert.match(dialog, /href="\?demo=1#teacher"/);
+  assert.match(dialog, /Buka dasbor demo guru/);
+  assert.match(dialog, /Login dan kelas online belum tersedia/);
 });
 
 test('Creator Studio tutorial guides the student through every creation step', () => {
