@@ -139,6 +139,36 @@ input,textarea,.sel{font:inherit;color:var(--tx);background:var(--card);border:2
 .mission-board{display:grid;gap:10px;justify-items:center}
 .mission-board h4,.mission-board>p{justify-self:stretch}
 @media(max-width:700px){.mission-layout{grid-template-columns:minmax(0,1fr);gap:8px}.mission-board{justify-items:stretch}.mission-board .board{margin-inline:auto}}
+/* Visual refinement: quieter surfaces, consistent spacing, same interactions. */
+body{background-image:none!important;background-color:var(--bg);line-height:1.6}
+h1,h2,h3,.brand,.stat,.price,.facts b{font-family:Nunito,"Segoe UI",system-ui,sans-serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.15rem,5vw,3.25rem);line-height:1.12}h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.25}h3{font-size:1.12rem}
+.top{border-bottom:1px solid var(--bd);padding:10px clamp(12px,3vw,28px);gap:8px}
+.links a,.tabs a{font-size:.88rem;padding:7px 9px;border-radius:9px}
+.btn,nav button{font:700 .94rem Nunito,"Segoe UI",system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1px solid var(--bd);border-radius:10px;box-shadow:none;transition:background-color .15s,color .15s,border-color .15s}
+.btn:hover{transform:none;box-shadow:none;border-color:var(--pri);background:var(--pri2)}.btn:active{transform:none;box-shadow:none}.btn.p:hover{background:#2948e8;color:#fff}
+.card,.tile,.mc,.welcome,.faq details,.mission-panel,.mbox,.badge,.msg,.box{box-shadow:none;border:1px solid var(--bd);border-radius:14px}
+.card{padding:clamp(14px,2vw,20px);margin:12px 0}
+.tile{padding:16px}.tiles,.grid3{gap:14px}.lsec{padding:clamp(36px,5vw,54px) 18px}
+.welcome{background:var(--pri2);color:var(--tx);padding:clamp(16px,3vw,24px)}.welcome h1{font-size:clamp(1.6rem,3vw,2.1rem)}
+.tag{background:var(--pri2);color:var(--tx);border:0;padding:5px 11px;font-size:.82rem}
+.steps{background:transparent;color:var(--pri);padding:0;margin:10px 0 0}.steps b{color:var(--pri)}
+.band{border:0;border-radius:18px;margin:20px auto;max-width:1040px;padding:clamp(32px,5vw,48px) 20px}
+.facts{gap:22px;margin-top:22px}.facts b{font-size:1.85rem}
+.mc{border-radius:14px}.art{border-bottom:1px solid var(--bd)}.mc .bd2{padding:14px}
+.chips{border:1px dashed var(--bd);border-radius:10px;background:#fafbfe;padding:8px;gap:7px}.chip,.command-block{border:1px solid var(--bd);box-shadow:none;border-radius:9px}.command-blocks{border:1px dashed var(--bd);background:#fafbfe}
+.box,.msg{padding:12px 14px;background:var(--pri2)}.msg.ok{background:#e9f7f0;color:#1d5a43}.msg.bad{background:#fff0ee;color:#812f2a}
+.mission-panel{padding:clamp(12px,2vw,20px);background:var(--card)}.mission-heading{border-bottom:1px solid var(--bd)}.mission-objective{background:var(--pri2);font-weight:700}
+.command-group{margin:14px 0}.command-group-title{letter-spacing:.025em}.step-meter{font-weight:700}.mini-guide div{background:#f4f5f8;font-weight:700}
+.board .c{border:1px solid var(--bd);border-radius:7px;background:#fbfbfd}.board .tile-wall{background:#e3e6ed}.board .tile-start{box-shadow:inset 0 0 0 2px #afbefb}.board .tile-goal{background:#fff5d7}
+.hint-panel,.studio-guide{background:#f6f7ff;border:1px solid #dbe1ff;border-radius:12px;padding:14px}
+.studio-focus{animation:none!important;outline:3px solid var(--sun)!important;outline-offset:2px}
+.level-overview .tile{box-shadow:none}.level-overview .tile b{font-size:.96rem}.level-story{padding:10px 12px;background:#f2f4f8}
+.level-result{padding:clamp(20px,4vw,38px)}.level-stars{letter-spacing:.08em}
+.badge:not(.lock){background:#fff8e3;color:var(--tx)}
+footer{padding:28px 18px;background:#242b3d;color:#f8f8fa}
+@media(max-width:760px){.hero{gap:22px;padding:34px 16px}.top{gap:6px}.links,.tabs{max-width:100%;overflow-x:auto;scrollbar-width:thin}.links a,.tabs a{padding:7px 8px}.facts{gap:16px}.mission-panel{margin:8px 0}.card{margin:10px 0}}
+@media(prefers-reduced-motion:reduce){.studio-focus{animation:none!important}}
 </style></head><body data-v="landing"><header class="top"><a class="brand" href="#home" onclick="go('home')">mathecode</a>
 <nav class="links"><a href="#why" onclick="go('why')">Kenapa Mathecode</a><a href="#program" onclick="go('program')">Program</a><a href="#how" onclick="go('how')">Cara kerja</a><a href="#harga" onclick="go('harga')">Harga</a><a href="#video" onclick="go('video')">Video belajar</a><a href="#studio" onclick="go('studio')">Creator Studio</a><a href="#faq" onclick="go('faq')">FAQ</a><a href="#pilot" onclick="go('pilot')">Uji coba</a><a href="#comparison" onclick="go('comparison')">Pembeda</a><a href="#team" onclick="go('team')">Tim</a><a href="#privacy" onclick="go('privacy')">Privasi</a></nav>
 <nav class="tabs" id="nt"><a href="#dashboard" data-t="dashboard" onclick="go('dashboard')">Belajar</a><a href="#missions" data-t="missions" onclick="go('missions')">Misi</a><a href="#modul" data-t="modul" onclick="go('modul')">Modul</a><a href="#video" data-t="video" onclick="go('video')">Video</a><a href="#tes" data-t="tes" onclick="go('tes')">Gabung Kelas</a><a href="#studio" data-t="studio" onclick="go('studio')">Studio</a><a href="#teacher" data-t="teacher" id="gtab" onclick="go('teacher')">Guru 🔒</a></nav>
