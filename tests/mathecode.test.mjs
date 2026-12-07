@@ -43,6 +43,9 @@ test('landing page includes the referenced package prices and Creator Studio ben
   assert.match(html, /Rp19\.000/);
   assert.match(html, /Creator Studio Premium/);
   assert.match(html, /simpan sampai 8 proyek/);
+  assert.match(html, /href="#video" onclick="go\('video'\)">Video belajar/);
+  assert.match(html, /onclick="go\('video'\)">Tonton video/);
+  assert.match(html, /href="#studio" onclick="go\('studio'\)">Creator Studio/);
 });
 
 test('video library uses direct watch links instead of search results or placeholders', () => {
