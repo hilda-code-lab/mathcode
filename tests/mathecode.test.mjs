@@ -71,8 +71,18 @@ test('pre and post tests have separate five-question banks by grade', () => {
 test('level unlocking and the prediction gate follow the lesson flow', () => {
   const {api} = boot();
   assert.equal(api.can('2-1'), false);
-  api.mark(['1-a','1-b','1-1','1-2','1-3']);
+  api.mark(['1-0','1-a','1-b','1-1','1-2','1-3']);
   assert.equal(api.can('2-1'), true);
   assert.equal(api.can('2-3'), false);
   assert.match(api.guardMaze(), /prediksi/i);
+});
+
+test('Level 1 progresses from one command to two commands before turns', () => {
+  const {api} = boot();
+  const levelOne = api.missions.filter(m => m.l === 1);
+  assert.equal(levelOne[0].id, '1-0');
+  assert.equal(levelOne[0].max, 1);
+  assert.equal(levelOne[1].id, '1-a');
+  assert.equal(levelOne[1].max, 2);
+  assert.equal(levelOne[2].id, '1-b');
 });
