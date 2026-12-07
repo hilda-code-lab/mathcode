@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fffdf7"/>
+  <path d="M0 500 1200 200v430H0z" fill="#e8ecff"/>
+  <rect x="82" y="84" width="1036" height="462" rx="42" fill="#fff" stroke="#1b1f4b" stroke-width="8"/>
+  <text x="140" y="205" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#3b5bff">BUKU + PERMAINAN DIGITAL</text>
+  <text x="140" y="315" font-family="Arial,sans-serif" font-size="82" font-weight="700" fill="#1b1f4b">Mathecode</text>
+  <text x="144" y="385" font-family="Arial,sans-serif" font-size="38" fill="#585d86">Belajar coding lewat matematika SD</text>
+  <text x="144" y="470" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#3b5bff">PLAY  →  THINK  →  CREATE</text>
+  <circle cx="940" cy="324" r="105" fill="#ffc93c" stroke="#1b1f4b" stroke-width="8"/>
+  <text x="885" y="368" font-family="Arial,sans-serif" font-size="100">🤖</text>
+</svg>
