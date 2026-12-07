@@ -36,6 +36,21 @@ test('application renders with fresh storage in normal and demo modes', () => {
   assert.doesNotThrow(() => boot('?demo=1'));
 });
 
+test('landing page includes the referenced package prices and Creator Studio benefits', () => {
+  assert.match(html, /Paket Kelas · Smart Learning/);
+  assert.match(html, /Rp39\.000/);
+  assert.match(html, /Paket Keluarga · Creative Plus/);
+  assert.match(html, /Rp19\.000/);
+  assert.match(html, /Creator Studio Premium/);
+  assert.match(html, /simpan sampai 8 proyek/);
+});
+
+test('video library uses direct watch links instead of search results or placeholders', () => {
+  assert.match(source, /youtube\.com\/watch\?v=/);
+  assert.doesNotMatch(source, /youtube\.com\/results\?search_query=/);
+  assert.doesNotMatch(source, /Video segera hadir/);
+});
+
 test('Level 3 uses machine missions and map missions stay in enrichment', () => {
   const {api,context} = boot();
   const levels = JSON.parse(vm.runInContext('JSON.stringify(M.filter(m=>m.l===3).map(m=>m.k))', context));
